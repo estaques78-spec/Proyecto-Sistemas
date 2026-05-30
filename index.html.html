@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBrew Coffee | Café de Especialidad Sostenible</title>
+    
+    <!-- Tailwind CSS para diseño rápido, moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para los iconos de redes sociales y elementos de interfaz -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Fuentes de alta calidad para legibilidad y elegancia -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tipografías base del sitio */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcf9f2;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Paleta de colores de marca EcoBrew */
+        .bg-primary { background-color: #4A3B32; } /* Marrón café oscuro */
+        .text-primary { color: #4A3B32; }
+        .bg-secondary { background-color: #8C6A53; } /* Marrón claro/caramelo */
+        .text-secondary { color: #8C6A53; }
+        .bg-accent { background-color: #2F4F4F; } /* Verde oscuro - sostenibilidad */
+        
+        /* Sistema de SPA (Single Page Application) */
+        /* Oculta las secciones por defecto */
+        .page-section {
+            display: none;
+            flex-grow: 1;
+            padding-top: 5rem; /* Espacio de seguridad por el menú de navegación fijo */
+            padding-bottom: 2rem;
+        }
+        
+        /* Muestra únicamente la sección activa con una suave animación de entrada */
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Capa de superposición para la imagen hero de portada */
+        .hero-overlay {
+            background: linear-gradient(rgba(74, 59, 50, 0.7), rgba(47, 79, 79, 0.7));
+        }
+
+        /* Transiciones fluidas generales */
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MENÚ DE NAVEGACIÓN: Siempre visible en la parte superior -->
+    <nav class="fixed w-full z-50 bg-primary text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo interactivo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('inicio')">
+                    <i class="fa-solid fa-mug-hot text-2xl mr-2 text-yellow-600"></i>
+                    <span class="logo-text text-2xl font-bold tracking-wider">EcoBrew</span>
+                </div>
+                
+                <!-- Menú de Escritorio (Desktop) -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="navigateTo('inicio')" class="nav-btn hover:text-yellow-500 font-semibold transition-colors py-2 border-b-2 border-transparent hover:border-yellow-500">Inicio</button>
+                    <button onclick="navigateTo('productos')" class="nav-btn hover:text-yellow-500 font-semibold transition-colors py-2 border-b-2 border-transparent hover:border-yellow-500">Productos</button>
+                    <button onclick="navigateTo('acerca')" class="nav-btn hover:text-yellow-500 font-semibold transition-colors py-2 border-b-2 border-transparent hover:border-yellow-500">Acerca de</button>
+                    <button onclick="navigateTo('contacto')" class="nav-btn hover:text-yellow-500 font-semibold transition-colors py-2 border-b-2 border-transparent hover:border-yellow-500">Contacto</button>
+                </div>
+
+                <!-- Botón de Menú para Dispositivos Móviles -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-yellow-500 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigateTo('inicio'); closeMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-secondary rounded-md">Inicio</button>
+                <button onclick="navigateTo('productos'); closeMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-secondary rounded-md">Productos</button>
+                <button onclick="navigateTo('acerca'); closeMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-secondary rounded-md">Acerca de</button>
+                <button onclick="navigateTo('contacto'); closeMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-white hover:bg-secondary rounded-md">Contacto</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ÁREA DE CONTENIDO DINÁMICO (SPA) -->
+    <main class="flex-grow">
+        
+        <!-- PÁGINA 1: INICIO -->
+        <section id="inicio" class="page-section active">
+            <!-- Sección Hero de Bienvenida y Promociones -->
+            <div class="relative bg-cover bg-center h-[70vh] flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                <div class="absolute inset-0 hero-overlay"></div>
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-yellow-600 text-white text-sm font-bold tracking-wider mb-4 uppercase">Nueva Cosecha 2026</span>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-lg">Despierta tu lado natural</h1>
+                    <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light">Café de especialidad, 100% orgánico y cultivado de manera sostenible en las montañas de Guatemala.</p>
+                    <button onclick="navigateTo('productos')" class="bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-lg">
+                        Ver Catálogo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Valores Corporativos: Misión y Visión -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Tarjeta Misión -->
+                    <div class="bg-white p-10 rounded-2xl shadow-xl border-t-4 border-yellow-600 transform transition hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6 text-yellow-600">
+                            <i class="fa-solid fa-seedling text-3xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-primary mb-4">Nuestra Misión</h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            Proveer a nuestros clientes el café de la más alta calidad, cultivado bajo estrictas prácticas orgánicas que respetan el medio ambiente. Buscamos crear un impacto positivo en las comunidades agricultoras locales mediante comercio justo, garantizando que cada taza apoye un futuro sostenible.
+                        </p>
+                    </div>
+                    <!-- Tarjeta Visión -->
+                    <div class="bg-white p-10 rounded-2xl shadow-xl border-t-4 border-accent transform transition hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6 text-accent">
+                            <i class="fa-solid fa-eye text-3xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-primary mb-4">Nuestra Visión</h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            Convertirnos en la marca líder de café de especialidad sostenible a nivel nacional e internacional para el año 2030. Queremos ser reconocidos no solo por el sabor excepcional de nuestro café, sino por nuestro compromiso inquebrantable con la conservación ecológica y el desarrollo comunitario.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Adelanto del Catálogo: Novedades de Temporada -->
+            <div class="bg-gray-100 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold text-primary mb-12">Novedades de Temporada</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Producto Corto 1 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Café en grano" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-bold text-xl mb-2">Blend Volcánico</h3>
+                                <p class="text-gray-600 text-sm mb-4">Notas a chocolate oscuro y nueces tostadas.</p>
+                                <span class="text-yellow-600 font-bold">Q. 85.00</span>
+                            </div>
+                        </div>
+                        <!-- Producto Corto 2 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                            <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=600&q=80" alt="Café frío" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-bold text-xl mb-2">Cold Brew Kit</h3>
+                                <p class="text-gray-600 text-sm mb-4">Todo lo necesario para el verano.</p>
+                                <span class="text-yellow-600 font-bold">Q. 150.00</span>
+                            </div>
+                        </div>
+                        <!-- Producto Corto 3 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-md">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=600&q=80" alt="Prensa francesa" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-bold text-xl mb-2">Prensa Francesa Eco</h3>
+                                <p class="text-gray-600 text-sm mb-4">Materiales reciclados, sabor puro.</p>
+                                <span class="text-yellow-600 font-bold">Q. 200.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 2: PRODUCTOS/SERVICIOS -->
+        <section id="productos" class="page-section bg-[#fcf9f2]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">Nuestro Catálogo</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Seleccionamos cuidadosamente cada grano para ofrecerte una experiencia única. Conoce nuestros productos estrella.</p>
+                </div>
+
+                <!-- Subcategoría: Granos de Café -->
+                <h2 class="text-2xl font-bold text-accent mb-8 border-b-2 border-accent pb-2 inline-block">Granos de Especialidad</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <!-- Tarjeta Producto 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group relative">
+                        <div class="absolute top-4 right-4 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded z-10">Más vendido</div>
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café de Antigua" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-1">Origen Antigua</h3>
+                            <p class="text-sm text-gray-500 mb-3">Tueste Medio</p>
+                            <p class="text-gray-700 text-sm mb-4">Notas de cata: Manzana verde, chocolate, cuerpo sedoso y acidez brillante.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-secondary">Q. 95.00</span>
+                                <button class="bg-primary text-white p-2 rounded-full hover:bg-secondary transition-colors" title="Añadir al carrito" onclick="alert('Producto añadido al carrito de demostración')">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Producto 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café de Huehuetenango" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-1">Finca El Recuerdo</h3>
+                            <p class="text-sm text-gray-500 mb-3">Tueste Claro</p>
+                            <p class="text-gray-700 text-sm mb-4">Notas de cata: Frutos rojos, caramelo, cuerpo jugoso y acidez cítrica compleja.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-secondary">Q. 105.00</span>
+                                <button class="bg-primary text-white p-2 rounded-full hover:bg-secondary transition-colors" title="Añadir al carrito" onclick="alert('Producto añadido al carrito de demostración')">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Producto 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blend Espresso" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-1">Blend "Madrugada"</h3>
+                            <p class="text-sm text-gray-500 mb-3">Tueste Oscuro</p>
+                            <p class="text-gray-700 text-sm mb-4">Ideal para Espresso. Notas de cata: Cacao puro, almendra tostada, cuerpo denso.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-secondary">Q. 80.00</span>
+                                <button class="bg-primary text-white p-2 rounded-full hover:bg-secondary transition-colors" title="Añadir al carrito" onclick="alert('Producto añadido al carrito de demostración')">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Producto 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group relative">
+                        <div class="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded z-10">Descafeinado</div>
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1620052348574-d023b1263d91?auto=format&fit=crop&w=600&q=80" alt="Descafeinado" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-1">Paz Nocturna</h3>
+                            <p class="text-sm text-gray-500 mb-3">Proceso al agua</p>
+                            <p class="text-gray-700 text-sm mb-4">Todo el sabor, cero cafeína. Notas dulces a panela y ligero toque vainilla.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-2xl font-bold text-secondary">Q. 110.00</span>
+                                <button class="bg-primary text-white p-2 rounded-full hover:bg-secondary transition-colors" title="Añadir al carrito" onclick="alert('Producto añadido al carrito de demostración')">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subcategoría: Servicios -->
+                <h2 class="text-2xl font-bold text-accent mb-8 border-b-2 border-accent pb-2 inline-block">Nuestros Servicios</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Servicio 1 -->
+                    <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="md:w-1/3 bg-gray-200">
+                            <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=400&q=80" alt="Suscripción" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 md:w-2/3 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-primary mb-2">Suscripción Mensual</h3>
+                            <p class="text-gray-600 mb-4">Recibe 2 libras de café de diferente origen cada mes directamente en tu puerta. Nunca te quedarás desabastecido.</p>
+                            <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Envío a domicilio sin costo</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Orígenes exclusivos y sorpresas</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Ficha de cata y guía de preparación</li>
+                            </ul>
+                            <button class="w-full bg-accent text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors" onclick="alert('Solicitud de suscripción enviada. (Simulación)')">Suscribirse (Q.170/mes)</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Servicio 2 -->
+                    <div class="flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="md:w-1/3 bg-gray-200">
+                            <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=400&q=80" alt="Taller" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 md:w-2/3 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-primary mb-2">Taller de Métodos</h3>
+                            <p class="text-gray-600 mb-4">Aprende a preparar café como un barista profesional. Sesiones guiadas de V60, Chemex y Aeropress.</p>
+                            <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                                <li><i class="fa-solid fa-clock text-accent mr-2"></i>Duración: 3 horas prácticas</li>
+                                <li><i class="fa-solid fa-user-group text-accent mr-2"></i>Grupos reducidos (máximo 5 personas)</li>
+                                <li><i class="fa-solid fa-certificate text-accent mr-2"></i>Incluye diploma y bolsa de café de regalo</li>
+                            </ul>
+                            <button class="w-full bg-secondary text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors" onclick="alert('Reserva para taller procesada. (Simulación)')">Reservar Cupo (Q.250)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: ACERCA DE -->
+        <section id="acerca" class="page-section bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">Acerca del Proyecto</h1>
+                    <p class="text-lg text-gray-600">Conoce al autor y desarrollador de este emprendimiento digital.</p>
+                </div>
+
+                <div class="bg-[#fcf9f2] rounded-3xl p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center gap-10 border border-gray-200">
+                    <!-- Foto de Perfil integrada (Carga el archivo foto.jpg provisto por el usuario) -->
+                    <div class="w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
+                        <img src="foto.jpg" alt="Fotografía de Dany Estaques" class="w-full h-full object-cover rounded-full shadow-lg border-4 border-white" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    </div>
+                    
+                    <!-- Información personal del estudiante -->
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="uppercase tracking-widest text-sm text-yellow-600 font-bold mb-2">Desarrollador y Fundador</div>
+                        <h2 class="text-3xl font-bold text-primary mb-6">Dany Estaques</h2>
+                        
+                        <!-- Caja de Datos Académicos -->
+                        <div class="space-y-4 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                            <!-- Fila Carné -->
+                            <div class="flex items-center gap-4 border-b border-gray-100 pb-3">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wide">Carné Universitario</p>
+                                    <p class="font-semibold text-lg text-gray-800">3190-26-18902</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Fila Correo -->
+                            <div class="flex items-center gap-4 pt-1">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wide">Correo Electrónico</p>
+                                    <p class="font-semibold text-md text-gray-800 break-all">destaquest@miumg.edu.gt</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Propósito Académico (Redactado de forma natural y personalizada) -->
+                        <div class="mt-8">
+                            <p class="text-gray-600 italic">
+                                "Este sitio web representa el desarrollo práctico y conceptual de EcoBrew Coffee, un emprendimiento estructurado con un enfoque sustentable y viable para el mercado local".
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: CONTACTO -->
+        <section id="contacto" class="page-section bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4">Ponte en Contacto</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">¿Tienes dudas sobre nuestros cafés, envíos o deseas distribuir en tu negocio? Escríbenos.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <!-- Información Física de la Empresa -->
+                    <div class="bg-primary text-white p-10 flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6">Información Corporativa</h2>
+                            <p class="text-gray-300 mb-8">Nuestras oficinas centrales están disponibles para atenderte en días laborables de lunes a viernes.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <i class="fa-solid fa-location-dot mt-1 text-xl text-yellow-500 w-8"></i>
+                                    <div>
+                                        <h4 class="font-bold">Dirección</h4>
+                                        <p class="text-gray-300 text-sm mt-1">Zona 14, Ciudad de Guatemala<br>Guatemala, 01014</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fa-solid fa-phone mt-1 text-xl text-yellow-500 w-8"></i>
+                                    <div>
+                                        <h4 class="font-bold">Teléfono</h4>
+                                        <p class="text-gray-300 text-sm mt-1">+502 2222-3333</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fa-solid fa-envelope mt-1 text-xl text-yellow-500 w-8"></i>
+                                    <div>
+                                        <h4 class="font-bold">Correo Electrónico</h4>
+                                        <p class="text-gray-300 text-sm mt-1">contacto@ecobrewcoffee.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini Enlaces Internos -->
+                        <div class="mt-12">
+                            <h4 class="font-bold mb-4">Comunidad Virtual</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://www.instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-yellow-600 transition-colors">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                                <a href="https://www.facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-yellow-600 transition-colors">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Mensajería -->
+                    <div class="p-10">
+                        <form onsubmit="event.preventDefault(); alert('Formulario procesado correctamente. Gracias por escribir a EcoBrew.'); this.reset();" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                                <input type="text" id="name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-3 px-4 focus:outline-none focus:ring-secondary focus:border-secondary transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                                <input type="email" id="email" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-3 px-4 focus:outline-none focus:ring-secondary focus:border-secondary transition-colors">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700">Asunto</label>
+                                <select id="subject" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-3 px-4 focus:outline-none focus:ring-secondary focus:border-secondary bg-white">
+                                    <option>Información general</option>
+                                    <option>Ventas al por mayor</option>
+                                    <option>Soporte de compra</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Mensaje</label>
+                                <textarea id="message" rows="4" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-3 px-4 focus:outline-none focus:ring-secondary focus:border-secondary transition-colors resize-none"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-secondary hover:bg-primary text-white font-bold py-3 px-4 rounded-md shadow-md transition-colors text-lg">
+                                    Enviar Mensaje
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (Footer): Siempre visible al final -->
+    <footer class="bg-[#1a1511] text-white pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-gray-800 pb-8">
+                
+                <!-- Columna 1: Logo e información corporativa general -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-mug-hot text-2xl mr-2 text-yellow-600"></i>
+                        <span class="logo-text text-2xl font-bold">EcoBrew</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Emprendimiento simulado y desarrollado para evidenciar competencias en diseño de interfaz estática, estructuración de experiencia de usuario y despliegue distribuido.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos de navegación interna -->
+                <div class="md:text-center">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-200">Navegación</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="navigateTo('inicio'); return false;" class="hover:text-yellow-500 transition-colors">Inicio</a></li>
+                        <li><a href="#" onclick="navigateTo('productos'); return false;" class="hover:text-yellow-500 transition-colors">Catálogo</a></li>
+                        <li><a href="#" onclick="navigateTo('acerca'); return false;" class="hover:text-yellow-500 transition-colors">Acerca de mí</a></li>
+                        <li><a href="#" onclick="navigateTo('contacto'); return false;" class="hover:text-yellow-500 transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Redes Sociales externas (Simuladas - Redireccionan a páginas principales) -->
+                <div class="md:text-right">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-200">Redes Sociales oficiales</h3>
+                    <p class="text-sm text-gray-400 mb-4">Explora nuestra visión de sostenibilidad de cerca.</p>
+                    <div class="flex md:justify-end space-x-4">
+                        <!-- Redirecciones externas seguras -->
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-[#1877F2] transition-colors shadow-lg" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-[#E1306C] transition-colors shadow-lg" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-[#1DA1F2] transition-colors shadow-lg" title="Twitter/X">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-black transition-colors shadow-lg" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Derechos y contexto de autor -->
+            <div class="text-center text-sm text-gray-500">
+                <p>Uso estrictamente académico.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTROLADORES Y LÓGICA DE EVENTOS (JavaScript) -->
+    <script>
+        /**
+         * Maneja la navegación estática ocultando y mostrando bloques 'section'
+         * @param {string} sectionId - ID del elemento section a mostrar
+         */
+        function navigateTo(sectionId) {
+            // 1. Obtener y ocultar todas las secciones marcadas como páginas
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. Localizar y activar la sección solicitada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // 3. Modificar la retroalimentación visual en los botones del menú superior
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                // Limpiar estilos activos previos
+                btn.classList.remove('border-yellow-500', 'text-yellow-500');
+                btn.classList.add('border-transparent');
+                
+                // Comprobar si el botón coincide con el ID actual para iluminarlo
+                if(btn.textContent.toLowerCase().includes(sectionId) || 
+                  (sectionId === 'acerca' && btn.textContent.toLowerCase().includes('acerca'))) {
+                    btn.classList.remove('border-transparent');
+                    btn.classList.add('border-yellow-500', 'text-yellow-500');
+                }
+            });
+
+            // 4. Forzar que la pantalla se desplace al tope superior de forma suavizada
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- MANEJO DEL MENÚ MÓVIL ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Alternar visualización del menú en pantallas pequeñas
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        /**
+         * Fuerza el cierre del menú de dispositivos móviles al hacer click en una opción
+         */
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // --- COMPORTAMIENTO DINÁMICO DE NAVEGACIÓN (OPACIDAD AL HACER SCROLL) ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-xl', 'bg-opacity-95');
+                navbar.classList.remove('bg-opacity-100');
+            } else {
+                navbar.classList.remove('shadow-xl', 'bg-opacity-95');
+                navbar.classList.add('bg-opacity-100');
+            }
+        });
+
+        // --- INICIALIZACIÓN ---
+        // Al cargar la estructura del DOM, inicializamos el sitio siempre en la sección 'inicio'
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('inicio');
+        });
+    </script>
+</body>
+</html>
